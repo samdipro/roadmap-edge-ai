@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edge AI Engineer Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --card: #111118;
+    --accent1: #00f5c4;
+    --accent2: #7b5ea7;
+    --accent3: #ff6b35;
+    --accent4: #ffd23f;
+    --accent5: #4cc9f0;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --border: rgba(255,255,255,0.07);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 40px 20px 60px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* Grid background */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(0,245,196,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,196,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+  }
+
+  .header-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--accent1);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.1s;
+  }
+
+  .header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 10vw, 100px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #fff 0%, var(--accent1) 50%, var(--accent5) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+
+  .header-sub {
+    font-size: 15px;
+    color: var(--muted);
+    margin-top: 16px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.3s;
+  }
+
+  .header-line {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent1), transparent);
+    margin: 24px auto 0;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.4s;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 30px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 20px;
+    bottom: 20px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent1), var(--accent2), var(--accent3), var(--accent4), var(--accent5), var(--accent1));
+  }
+
+  /* PHASE CARDS */
+  .phase {
+    position: relative;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeLeft 0.5s ease forwards;
+  }
+
+  .phase:nth-child(1) { animation-delay: 0.5s; }
+  .phase:nth-child(2) { animation-delay: 0.65s; }
+  .phase:nth-child(3) { animation-delay: 0.8s; }
+  .phase:nth-child(4) { animation-delay: 0.95s; }
+  .phase:nth-child(5) { animation-delay: 1.1s; }
+  .phase:nth-child(6) { animation-delay: 1.25s; }
+
+  .phase-dot {
+    position: absolute;
+    left: -38px;
+    top: 24px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .phase-dot::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .phase-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .phase-card:hover {
+    transform: translateX(4px);
+  }
+
+  .phase-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+  }
+
+  /* Accent colors per phase */
+  .phase-1 .phase-dot { color: var(--accent1); border-color: var(--accent1); }
+  .phase-1 .phase-card::before { background: var(--accent1); }
+  .phase-1 .phase-card:hover { border-color: rgba(0,245,196,0.3); }
+  .phase-1 .phase-num { color: var(--accent1); }
+  .phase-1 .tag { background: rgba(0,245,196,0.1); color: var(--accent1); }
+
+  .phase-2 .phase-dot { color: var(--accent2); border-color: var(--accent2); }
+  .phase-2 .phase-card::before { background: var(--accent2); }
+  .phase-2 .phase-card:hover { border-color: rgba(123,94,167,0.3); }
+  .phase-2 .phase-num { color: var(--accent2); }
+  .phase-2 .tag { background: rgba(123,94,167,0.1); color: var(--accent2); }
+
+  .phase-3 .phase-dot { color: var(--accent3); border-color: var(--accent3); }
+  .phase-3 .phase-card::before { background: var(--accent3); }
+  .phase-3 .phase-card:hover { border-color: rgba(255,107,53,0.3); }
+  .phase-3 .phase-num { color: var(--accent3); }
+  .phase-3 .tag { background: rgba(255,107,53,0.1); color: var(--accent3); }
+
+  .phase-4 .phase-dot { color: var(--accent4); border-color: var(--accent4); }
+  .phase-4 .phase-card::before { background: var(--accent4); }
+  .phase-4 .phase-card:hover { border-color: rgba(255,210,63,0.3); }
+  .phase-4 .phase-num { color: var(--accent4); }
+  .phase-4 .tag { background: rgba(255,210,63,0.1); color: var(--accent4); }
+
+  .phase-5 .phase-dot { color: var(--accent5); border-color: var(--accent5); }
+  .phase-5 .phase-card::before { background: var(--accent5); }
+  .phase-5 .phase-card:hover { border-color: rgba(76,201,240,0.3); }
+  .phase-5 .phase-num { color: var(--accent5); }
+  .phase-5 .tag { background: rgba(76,201,240,0.1); color: var(--accent5); }
+
+  .phase-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .phase-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    min-width: 48px;
+    opacity: 0.9;
+  }
+
+  .phase-title-block {}
+
+  .phase-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+
+  .phase-duration {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+  }
+
+  .phase-desc {
+    font-size: 13.5px;
+    color: #b0b0c0;
+    line-height: 1.65;
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  .resources {
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .resources-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-right: 4px;
+  }
+
+  .resource-item {
+    font-size: 11px;
+    color: var(--muted);
+    background: rgba(255,255,255,0.04);
+    padding: 3px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  /* FIRST 30 DAYS CARD */
+  .sprint-card {
+    background: linear-gradient(135deg, rgba(0,245,196,0.08) 0%, rgba(76,201,240,0.05) 100%);
+    border: 1px solid rgba(0,245,196,0.2);
+    border-radius: 16px;
+    padding: 32px;
+    margin-top: 48px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 1.4s;
+  }
+
+  .sprint-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--accent1);
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+
+  .sprint-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .sprint-grid { grid-template-columns: 1fr; }
+    .phase-num { font-size: 36px; }
+  }
+
+  .week-card {
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    padding: 16px;
+    border-left: 3px solid var(--accent1);
+  }
+
+  .week-card:nth-child(2) { border-left-color: var(--accent2); }
+  .week-card:nth-child(3) { border-left-color: var(--accent3); }
+  .week-card:nth-child(4) { border-left-color: var(--accent4); }
+
+  .week-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .week-task {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* FOOTER TIMELINE BAR */
+  .timeline-bar {
+    margin-top: 48px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 1.5s;
+  }
+
+  .bar-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .bar-track {
+    height: 8px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 100px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3), var(--accent4), var(--accent5));
+    animation: barGrow 1.5s ease forwards 1.8s;
+    width: 0%;
+  }
+
+  .bar-milestones {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+
+  .milestone {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* FOOTER */
+  .poster-footer {
+    text-align: center;
+    margin-top: 48px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 1.6s;
+  }
+
+  .poster-footer p {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes barGrow {
+    from { width: 0%; }
+    to { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-eyebrow">// zero to hero roadmap</div>
+    <h1>Edge AI<br>Engineer</h1>
+    <p class="header-sub">From bootcamp graduate → on-device AI specialist</p>
+    <div class="header-line"></div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline">
+
+    <!-- Phase 1 -->
+    <div class="phase phase-1">
+      <div class="phase-dot"></div>
+      <div class="phase-card">
+        <div class="phase-header">
+          <div class="phase-num">01</div>
+          <div class="phase-title-block">
+            <div class="phase-title">Software Engineering Foundation</div>
+            <div class="phase-duration">⏱ 2–3 months</div>
+          </div>
+        </div>
+        <p class="phase-desc">Solidify Python deeply — not just syntax, but memory, profiling, and NumPy. Master array broadcasting and matrix multiplication; this is the math language of neural networks. Get comfortable with Linux CLI, Git, and scripting.</p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">Linux CLI</span>
+          <span class="tag">Git</span>
+          <span class="tag">Matrix Math</span>
+        </div>
+        <div class="resources">
+          <span class="resources-label">Learn →</span>
+          <span class="resource-item">Automate the Boring Stuff</span>
+          <span class="resource-item">NumPy Official Tutorial</span>
+          <span class="resource-item">MIT Missing Semester</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="phase phase-2">
+      <div class="phase-dot"></div>
+      <div class="phase-card">
+        <div class="phase-header">
+          <div class="phase-num">02</div>
+          <div class="phase-title-block">
+            <div class="phase-title">How Neural Networks Work</div>
+            <div class="phase-duration">⏱ 2–3 months</div>
+          </div>
+        </div>
+        <p class="phase-desc">Understand what you'll later optimize and deploy. Build networks from scratch in Python with Karpathy's series. Get hands-on with PyTorch: train image classifiers and text models. Know what a model IS at a code level.</p>
+        <div class="tags">
+          <span class="tag">PyTorch</span>
+          <span class="tag">Transformers</span>
+          <span class="tag">Backpropagation</span>
+          <span class="tag">CNN / RNN</span>
+        </div>
+        <div class="resources">
+          <span class="resources-label">Learn →</span>
+          <span class="resource-item">Karpathy: Zero to Hero (YouTube)</span>
+          <span class="resource-item">fast.ai Practical DL</span>
+          <span class="resource-item">PyTorch Tutorials</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="phase phase-3">
+      <div class="phase-dot"></div>
+      <div class="phase-card">
+        <div class="phase-header">
+          <div class="phase-num">03</div>
+          <div class="phase-title-block">
+            <div class="phase-title">Making Models Small & Fast</div>
+            <div class="phase-duration">⏱ 2–3 months</div>
+          </div>
+        </div>
+        <p class="phase-desc">This is where you diverge from typical ML engineers. Learn quantization (INT4/INT8), pruning, and distillation. Your practical entry point: clone llama.cpp, compile it, run Phi-3 Mini locally. Then read the code carefully.</p>
+        <div class="tags">
+          <span class="tag">Quantization</span>
+          <span class="tag">Pruning</span>
+          <span class="tag">Distillation</span>
+          <span class="tag">llama.cpp</span>
+          <span class="tag">GGUF</span>
+        </div>
+        <div class="resources">
+          <span class="resources-label">Learn →</span>
+          <span class="resource-item">Hugging Face Course</span>
+          <span class="resource-item">llama.cpp GitHub</span>
+          <span class="resource-item">Tim Dettmers Blog</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="phase phase-4">
+      <div class="phase-dot"></div>
+      <div class="phase-card">
+        <div class="phase-header">
+          <div class="phase-num">04</div>
+          <div class="phase-title-block">
+            <div class="phase-title">Pick Hardware Target & Deploy</div>
+            <div class="phase-duration">⏱ 3–4 months</div>
+          </div>
+        </div>
+        <p class="phase-desc">Specialize in one hardware lane. Apple Silicon + CoreML is the most beginner-friendly. Learn the full pipeline: take a Hugging Face model → quantize → convert → run on device → measure speed & memory. Build a real offline app.</p>
+        <div class="tags">
+          <span class="tag">CoreML</span>
+          <span class="tag">ONNX</span>
+          <span class="tag">ExecuTorch</span>
+          <span class="tag">MLX</span>
+          <span class="tag">Qualcomm QNN</span>
+        </div>
+        <div class="resources">
+          <span class="resources-label">Learn →</span>
+          <span class="resource-item">Apple CoreML Docs</span>
+          <span class="resource-item">Meta ExecuTorch</span>
+          <span class="resource-item">ONNX Runtime Tutorials</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 5 -->
+    <div class="phase phase-5">
+      <div class="phase-dot"></div>
+      <div class="phase-card">
+        <div class="phase-header">
+          <div class="phase-num">05</div>
+          <div class="phase-title-block">
+            <div class="phase-title">Go Low Level — Kernels & Compilers</div>
+            <div class="phase-duration">⏱ 4–6 months</div>
+          </div>
+        </div>
+        <p class="phase-desc">This is where you become genuinely rare. Learn how hardware executes code: CPU cache, memory bandwidth, SIMD. Write basic GPU kernels in Metal (Apple) or CUDA (NVIDIA). Explore MLIR and Apache TVM for compiler-level optimization.</p>
+        <div class="tags">
+          <span class="tag">Metal / CUDA</span>
+          <span class="tag">MLIR</span>
+          <span class="tag">Apache TVM</span>
+          <span class="tag">Kernel Writing</span>
+          <span class="tag">Memory Bandwidth</span>
+        </div>
+        <div class="resources">
+          <span class="resources-label">Learn →</span>
+          <span class="resource-item">Programming Massively Parallel Processors</span>
+          <span class="resource-item">Apple Metal Docs</span>
+          <span class="resource-item">mlc-ai / TVM Tutorials</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FIRST 30 DAYS -->
+  <div class="sprint-card">
+    <div class="sprint-title">Your First 30 Days</div>
+    <div class="sprint-grid">
+      <div class="week-card">
+        <div class="week-label">Week 1</div>
+        <div class="week-task">Install Python. Work through the NumPy tutorial completely. Do 10 small array exercises until broadcasting feels natural.</div>
+      </div>
+      <div class="week-card">
+        <div class="week-label">Week 2</div>
+        <div class="week-task">Start Karpathy's Zero to Hero. Watch and code along with the first two videos. No copy-paste — type every line yourself.</div>
+      </div>
+      <div class="week-card">
+        <div class="week-label">Week 3</div>
+        <div class="week-task">Continue Karpathy. Install PyTorch and run your first pretrained model from Hugging Face using their quickstart tutorial.</div>
+      </div>
+      <div class="week-card">
+        <div class="week-label">Week 4</div>
+        <div class="week-task">Install llama.cpp, compile it, run a small local LLM. Just get it working. That milestone alone teaches you more than a week of reading.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE BAR -->
+  <div class="timeline-bar">
+    <div class="bar-label">Estimated journey — 18 to 24 months to employable</div>
+    <div class="bar-track">
+      <div class="bar-fill"></div>
+    </div>
+    <div class="bar-milestones">
+      <span class="milestone">Month 0<br>Start</span>
+      <span class="milestone">Month 3<br>Python + Math</span>
+      <span class="milestone">Month 6<br>First Model</span>
+      <span class="milestone">Month 9<br>On-Device</span>
+      <span class="milestone">Month 14<br>Hardware</span>
+      <span class="milestone">Month 18–24<br>Employed</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="poster-footer">
+    <p>// EDGE AI ENGINEER ROADMAP · ZERO TO HERO · 2025–2026</p>
+  </div>
+
+</div>
+</body>
+</html>
